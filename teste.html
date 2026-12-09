@@ -576,14 +576,15 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="modal-body pt-4">
-          <form>
+          <form id="formEntrar">
+            <div id="loginMensagem" class="alert d-none mb-3 py-2" role="alert"></div>
             <div class="mb-3 auth-stagger">
-              <label class="form-label small fw-semibold form-label-custom">E-mail</label>
-              <input type="email" class="form-control" placeholder="nome@exemplo.com" required>
+              <label for="loginEmail" class="form-label small fw-semibold form-label-custom">E-mail</label>
+              <input id="loginEmail" name="email" type="email" class="form-control" placeholder="nome@exemplo.com" autocomplete="email" required>
             </div>
             <div class="mb-4 auth-stagger">
-              <label class="form-label small fw-semibold form-label-custom">Senha</label>
-              <input type="password" class="form-control" placeholder="••••••••" required>
+              <label for="loginSenha" class="form-label small fw-semibold form-label-custom">Senha</label>
+              <input id="loginSenha" name="senha" type="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
             </div>
             <div class="auth-stagger">
               <button type="submit" class="btn btn-auth w-100 mb-3">Entrar</button>
@@ -610,10 +611,11 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="modal-body pt-4">
-          <form>
+          <form id="formCadastrar">
+            <div id="cadastroMensagem" class="alert d-none mb-3 py-2" role="alert"></div>
             <div class="mb-3 auth-stagger">
-              <label class="form-label small fw-semibold form-label-custom">Nome completo</label>
-              <input type="text" class="form-control" placeholder="Seu nome" required>
+              <label for="nomeCadastro" class="form-label small fw-semibold form-label-custom">Nome completo</label>
+              <input id="nomeCadastro" name="nome" type="text" class="form-control" placeholder="Seu nome" autocomplete="name" required>
             </div>
             <div class="mb-3 auth-stagger">
               <label for="perfilCadastro" class="form-label small fw-semibold form-label-custom">Quero me cadastrar como</label>
@@ -624,12 +626,12 @@
               </select>
             </div>
             <div class="mb-3 auth-stagger">
-              <label class="form-label small fw-semibold form-label-custom">E-mail</label>
-              <input type="email" class="form-control" placeholder="nome@exemplo.com" required>
+              <label for="emailCadastro" class="form-label small fw-semibold form-label-custom">E-mail</label>
+              <input id="emailCadastro" name="email" type="email" class="form-control" placeholder="nome@exemplo.com" autocomplete="email" required>
             </div>
             <div class="mb-4 auth-stagger">
-              <label class="form-label small fw-semibold form-label-custom">Senha</label>
-              <input type="password" class="form-control" placeholder="Crie uma senha" required>
+              <label for="senhaCadastro" class="form-label small fw-semibold form-label-custom">Senha</label>
+              <input id="senhaCadastro" name="senha" type="password" class="form-control" placeholder="Crie uma senha" minlength="6" autocomplete="new-password" required>
             </div>
             <div class="auth-stagger">
               <button type="submit" class="btn btn-auth w-100 mb-3">Cadastrar</button>
@@ -702,5 +704,10 @@
       modalAtual.hide();
     }
   </script>
+
+  <!-- local script -->
+  <script src="indexScript.js"></script>
+
+  
 </body>
 </html>
