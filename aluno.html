@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1f8">
+  <title>MyAcademy | Espaço do aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body data-profile="aluno">
+  <header class="topbar">
+    <a class="brand" href="teste.html" aria-label="MyAcademy, início">
+      <span class="brand-mark">M</span>
+      <span>myacademy</span>
+    </a>
+    <label class="search-box">
+      <span class="search-label">Buscar no feed</span>
+      <input id="feedSearch" type="search" placeholder="Estágios, áreas, organizações..." autocomplete="off">
+    </label>
+    <div class="topbar-user">
+      <span class="user-avatar" data-user-initial aria-hidden="true"></span>
+      <span class="topbar-user-name" data-user-name></span>
+      <button class="text-button" type="button" data-logout>Sair</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="left-rail" aria-label="Navegação do aluno">
+      <section class="profile-panel">
+        <div class="profile-cover student-cover"></div>
+        <div class="profile-details">
+          <span class="profile-avatar" data-user-initial aria-hidden="true"></span>
+          <h2 data-user-name></h2>
+          <p>Estudante da comunidade MyAcademy</p>
+          <div class="profile-divider"></div>
+          <p class="profile-stat"><span>Oportunidades abertas</span><strong id="openOpportunityCount">0</strong></p>
+          <p class="profile-stat"><span>Minhas candidaturas</span><strong id="applicationCount">0</strong></p>
+        </div>
+      </section>
+      <nav class="side-navigation" aria-label="Feed">
+        <span class="rail-label">SUA COMUNIDADE</span>
+        <button class="side-link is-active" type="button" data-feed-filter="all" aria-pressed="true">Todas as oportunidades</button>
+        <button class="side-link" type="button" data-feed-filter="applied" aria-pressed="false">Minhas candidaturas</button>
+      </nav>
+      <section class="side-note">
+        <span class="rail-label">DICA DA SEMANA</span>
+        <p>Complete seu perfil e conte aos professores quais competências você quer desenvolver.</p>
+      </section>
+    </aside>
+
+    <section class="feed-column" aria-labelledby="pageTitle">
+      <div class="feed-heading">
+        <div>
+          <p class="eyebrow">APRENDA FAZENDO</p>
+          <h1 id="pageTitle">Feed da comunidade</h1>
+          <p class="feed-intro">Projetos reais e estágios publicados por professores.</p>
+        </div>
+        <span class="feed-live"><span></span> Oportunidades</span>
+      </div>
+      <div class="feed-toolbar" role="group" aria-label="Filtrar oportunidades">
+        <button class="filter-chip is-active" type="button" data-feed-filter="all" aria-pressed="true">Para você</button>
+        <button class="filter-chip" type="button" data-feed-filter="applied" aria-pressed="false">Inscrições feitas</button>
+      </div>
+      <div id="feedList" class="feed-list" aria-live="polite"></div>
+      <p id="emptyFeed" class="empty-state" hidden>Nenhuma oportunidade nesta lista. Confira o feed novamente em breve.</p>
+    </section>
+
+    <aside class="right-rail" aria-label="Informações da comunidade">
+      <section class="rail-panel community-panel">
+        <p class="eyebrow">MYACADEMY</p>
+        <h2>Conhecimento em movimento.</h2>
+        <p>Encontre experiências que aproximam o que você estuda do que quer construir.</p>
+      </section>
+      <section class="rail-panel">
+        <span class="rail-label">ÁREAS EM DESTAQUE</span>
+        <ul class="topic-list">
+          <li>Tecnologia e produto</li>
+          <li>Pesquisa aplicada</li>
+          <li>Comunicação e design</li>
+          <li>Negócios e impacto</li>
+        </ul>
+      </section>
+      <p class="footer-note">MyAcademy · Aprender em comunidade</p>
+    </aside>
+  </main>
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite"></div>
+  <script src="portal.js"></script>
+</body>
+</html>

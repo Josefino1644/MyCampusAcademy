@@ -11,19 +11,19 @@
 
   <style>
     :root {
-      --primary-color: #0f172a;
-      --accent-color: #2563eb;
-      --accent-hover: #1d4ed8;
-      --bg-surface: #f8fafc;
+      --primary-color: #4b205f;
+      --accent-color: #7f00b2;
+      --accent-hover: #64128c;
+      --bg-surface: #f6f1f8;
       --card-bg: #ffffff;
-      --border-subtle: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
+      --border-subtle: #e5dbe9;
+      --text-main: #281d30;
+      --text-muted: #756a7d;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top right, #eff6ff 0%, #f8fafc 45%, #f1f5f9 100%);
+      background: radial-gradient(circle at top right, #f1e8f6 0%, #faf8fb 45%, #f2edf5 100%);
       color: var(--text-main);
       overflow-x: hidden;
       min-height: 145vh;
@@ -67,7 +67,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(48, 25, 59, 0.04);
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -76,7 +76,7 @@
       color: #ffffff;
       border-color: var(--primary-color);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 20px rgba(48, 25, 59, 0.12);
     }
 
     .hamburger-box {
@@ -121,7 +121,7 @@
       border-right: 1px solid var(--border-subtle);
       background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(16px);
-      box-shadow: 20px 0 50px rgba(15, 23, 42, 0.1);
+      box-shadow: 20px 0 50px rgba(48, 25, 59, 0.1);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -157,7 +157,7 @@
     }
 
     .offcanvas .nav-link:hover {
-      background-color: #f1f5f9;
+      background-color: #f3edf6;
       color: var(--accent-color);
       transform: translateX(6px);
     }
@@ -171,12 +171,13 @@
       display: inline-block;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
                   filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: brightness(0) saturate(100%) invert(13%) sepia(80%) saturate(6550%) hue-rotate(277deg) brightness(80%) contrast(108%);
       cursor: pointer;
     }
 
     .hero-logo-img:hover {
       transform: scale(1.05) translateY(-2px);
-      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.12));
+      filter: brightness(0) saturate(100%) invert(13%) sepia(80%) saturate(6550%) hue-rotate(277deg) brightness(80%) contrast(108%) drop-shadow(0 12px 24px rgba(48, 25, 59, 0.2));
     }
 
     .hero-subtitle {
@@ -197,7 +198,7 @@
       background-color: var(--card-bg);
       color: var(--primary-color);
       min-width: 155px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(48, 25, 59, 0.05);
       transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -218,7 +219,7 @@
     .btn-auth:hover {
       color: #ffffff;
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 28px rgba(48, 25, 59, 0.18);
     }
 
     .btn-auth:hover::before {
@@ -227,7 +228,7 @@
 
     .btn-auth:active {
       transform: translateY(-1px) scale(0.97);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 16px rgba(48, 25, 59, 0.14);
     }
 
     .carousel-wrapper {
@@ -237,11 +238,11 @@
     }
 
     .custom-carousel-card {
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid rgba(229, 219, 233, 0.9);
       border-radius: 28px;
       background-color: var(--card-bg);
       overflow: hidden;
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1), 0 0 1px 1px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 20px 40px -15px rgba(48, 25, 59, 0.1), 0 0 1px 1px rgba(48, 25, 59, 0.03);
     }
 
     .carousel-blank-slide {
@@ -270,7 +271,7 @@
       justify-content: center;
       cursor: pointer;
       z-index: 5;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px rgba(48, 25, 59, 0.08);
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -296,7 +297,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #cbd5e1;
+      background-color: #d8c9e2;
       border: none;
       margin: 0;
       opacity: 1;
@@ -338,14 +339,14 @@
       background-color: var(--card-bg);
       padding: 32px;
       min-height: 220px;
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 10px 30px -10px rgba(48, 25, 59, 0.05);
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bottom-card:hover {
       transform: translateY(-6px);
-      border-color: #cbd5e1;
-      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+      border-color: #d5c4df;
+      box-shadow: 0 20px 40px -12px rgba(48, 25, 59, 0.1);
     }
 
     .bottom-card h5 {
@@ -360,7 +361,7 @@
 
     .modal-backdrop {
       backdrop-filter: blur(6px);
-      background-color: rgba(15, 23, 42, 0.45);
+      background-color: rgba(47, 24, 58, 0.45);
       transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -380,11 +381,11 @@
     }
 
     .modal-content {
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid rgba(229, 219, 233, 0.9);
       border-radius: 28px;
       background-color: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(16px);
-      box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 30px 60px -15px rgba(48, 25, 59, 0.25);
       overflow: hidden;
     }
 
@@ -429,14 +430,14 @@
       border-radius: 12px;
       padding: 12px 16px;
       border: 1px solid var(--border-subtle);
-      background-color: #f8fafc;
+      background-color: #f7f3f9;
       transition: all 0.25s ease;
     }
 
     .form-control:focus {
       background-color: #ffffff;
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 0 0 4px rgba(127, 0, 178, 0.12);
     }
 
     @media (max-width: 576px) {
@@ -542,7 +543,7 @@
 
   <div class="wave-divider scroll-fade-element" id="waveContainer">
     <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 100%; height: 85px;">
-      <path d="M0,45 C360,-15 620,115 1440,80" stroke="#cbd5e1" stroke-width="2" fill="transparent"/>
+      <path d="M0,45 C360,-15 620,115 1440,80" stroke="#d8c9e2" stroke-width="2" fill="transparent"/>
     </svg>
   </div>
 

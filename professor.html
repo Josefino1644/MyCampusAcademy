@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1f8">
+  <title>MyAcademy | Espaço do professor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body data-profile="professor">
+  <header class="topbar">
+    <a class="brand" href="teste.html" aria-label="MyAcademy, início">
+      <span class="brand-mark">M</span>
+      <span>myacademy</span>
+    </a>
+    <label class="search-box">
+      <span class="search-label">Buscar no feed</span>
+      <input id="feedSearch" type="search" placeholder="Estágios, áreas, organizações..." autocomplete="off">
+    </label>
+    <div class="topbar-user">
+      <span class="user-avatar" data-user-initial aria-hidden="true"></span>
+      <span class="topbar-user-name" data-user-name></span>
+      <button class="text-button" type="button" data-logout>Sair</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="left-rail" aria-label="Navegação do professor">
+      <section class="profile-panel">
+        <div class="profile-cover professor-cover"></div>
+        <div class="profile-details">
+          <span class="profile-avatar" data-user-initial aria-hidden="true"></span>
+          <h2 data-user-name></h2>
+          <p>Professor e orientador MyAcademy</p>
+          <div class="profile-divider"></div>
+          <p class="profile-stat"><span>Oportunidades publicadas</span><strong id="publishedCount">0</strong></p>
+          <p class="profile-stat"><span>Alunos interessados</span><strong id="candidateCount">0</strong></p>
+        </div>
+      </section>
+      <nav class="side-navigation" aria-label="Publicações">
+        <span class="rail-label">SEU ESPAÇO</span>
+        <button class="side-link is-active" type="button" data-feed-filter="all" aria-pressed="true">Feed da comunidade</button>
+        <button class="side-link" type="button" data-feed-filter="mine" aria-pressed="false">Minhas oportunidades</button>
+      </nav>
+      <section class="side-note">
+        <span class="rail-label">ENSINO NA PRÁTICA</span>
+        <p>Publique um estágio ou projeto para conectar estudantes a experiências reais.</p>
+      </section>
+    </aside>
+
+    <section class="feed-column" aria-labelledby="pageTitle">
+      <div class="feed-heading professor-heading">
+        <div>
+          <p class="eyebrow">ENSINO NA PRÁTICA</p>
+          <h1 id="pageTitle">Feed da comunidade</h1>
+          <p class="feed-intro">Compartilhe projetos, estágios e oportunidades com seus alunos.</p>
+        </div>
+        <button id="openOpportunityForm" class="primary-button" type="button">+ Criar oportunidade</button>
+      </div>
+      <div class="feed-toolbar" role="group" aria-label="Filtrar publicações">
+        <button class="filter-chip is-active" type="button" data-feed-filter="all" aria-pressed="true">Todas</button>
+        <button class="filter-chip" type="button" data-feed-filter="mine" aria-pressed="false">Publicadas por mim</button>
+      </div>
+      <div id="feedList" class="feed-list" aria-live="polite"></div>
+      <p id="emptyFeed" class="empty-state" hidden>Nenhuma publicação nesta lista. Crie uma oportunidade para começar.</p>
+    </section>
+
+    <aside class="right-rail" aria-label="Resumo do professor">
+      <section class="rail-panel community-panel professor-community-panel">
+        <p class="eyebrow">SUA REDE</p>
+        <h2>Ideias que viram experiência.</h2>
+        <p>Oportunidades publicadas aparecem no feed de todos os alunos da comunidade.</p>
+        <button class="subtle-button" type="button" data-open-form>Publicar estágio ou projeto</button>
+      </section>
+      <section class="rail-panel">
+        <span class="rail-label">BOAS PRÁTICAS</span>
+        <ul class="topic-list">
+          <li>Descreva as atividades do estágio</li>
+          <li>Informe local e modalidade</li>
+          <li>Liste as competências desejadas</li>
+        </ul>
+      </section>
+      <p class="footer-note">MyAcademy · Aprender em comunidade</p>
+    </aside>
+  </main>
+
+  <dialog id="opportunityDialog" class="opportunity-dialog" aria-labelledby="dialogTitle">
+    <form id="opportunityForm" class="opportunity-form">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">NOVA PUBLICAÇÃO</p>
+          <h2 id="dialogTitle">Criar oportunidade</h2>
+        </div>
+        <button id="closeOpportunityForm" class="dialog-close" type="button" aria-label="Fechar formulário">×</button>
+      </div>
+      <label class="form-field">Nome do estágio ou projeto
+        <input name="title" type="text" maxlength="90" placeholder="Ex.: Estágio em desenvolvimento web" required>
+      </label>
+      <div class="form-row">
+        <label class="form-field">Organização ou disciplina
+          <input name="organization" type="text" maxlength="70" placeholder="Ex.: Laboratório de Inovação" required>
+        </label>
+        <label class="form-field">Local
+          <input name="location" type="text" maxlength="60" placeholder="Ex.: São Paulo, SP" required>
+        </label>
+      </div>
+      <label class="form-field">Modalidade
+        <select name="modality" required>
+          <option value="" disabled selected>Selecione</option>
+          <option>Presencial</option>
+          <option>Híbrida</option>
+          <option>Remota</option>
+        </select>
+      </label>
+      <label class="form-field">Sobre a oportunidade
+        <textarea name="description" rows="4" maxlength="500" placeholder="Descreva atividades, duração e o que o estudante vai aprender." required></textarea>
+      </label>
+      <label class="form-field">Competências (separe por vírgula)
+        <input name="skills" type="text" maxlength="100" placeholder="Ex.: Pesquisa, Figma, escrita">
+      </label>
+      <div class="dialog-actions">
+        <button class="text-button" id="cancelOpportunityForm" type="button">Cancelar</button>
+        <button class="primary-button" type="submit">Publicar no feed</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite"></div>
+  <script src="portal.js"></script>
+</body>
+</html>

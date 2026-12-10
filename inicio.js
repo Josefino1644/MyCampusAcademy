@@ -11,6 +11,10 @@ function obterUsuarios() {
   return JSON.parse(localStorage.getItem('usuarios') || '[]');
 }
 
+function abrirPainel(tipoUsuario) {
+  window.location.href = tipoUsuario === 'professor' ? 'professor.html' : 'aluno.html';
+}
+
 formCadastrar.addEventListener('submit', function (event) {
   event.preventDefault();
 
@@ -33,8 +37,9 @@ formCadastrar.addEventListener('submit', function (event) {
 
   usuarios.push({ nome, tipoUsuario, email, senha });
   localStorage.setItem('usuarios', JSON.stringify(usuarios));
-  // AQUI TEM QUE TROCAR PARA ONDE É A PROXIMA PAGINA
-  window.location.href = 'fantasma.html';
+  const usuario = { nome, tipoUsuario, email };
+  sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+  abrirPainel(tipoUsuario);
 });
 
 formEntrar.addEventListener('submit', function (event) {
@@ -51,7 +56,10 @@ formEntrar.addEventListener('submit', function (event) {
   }
 
   mostrarMensagem('loginMensagem', `Bem-vindo, ${usuario.nome}!`, 'success');
-  sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
-  // AQUI TEM QUE TROCAR PARA ONDE É A PROXIMA PAGINA
-  window.location.href = 'fantasma.html';
+  sessionStorage.setItem('usuarioLogado', JSON.stringify({
+    nome: usuario.nome,
+    tipoUsuario: usuario.tipoUsuario,
+    email: usuario.email
+  }));
+  abrirPainel(usuario.tipoUsuario);
 });
